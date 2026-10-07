@@ -1,8 +1,69 @@
+use rand::prelude::*; 
+
 const DAYS: [&str; 7] = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
 
-fn main() {
+fn main() { 
     let mut highs: Vec<i32> = vec![72, 68, 75, 81, 79];
+    let mut rng = rand::rng();
+
+    highs.push(rng.random_range(60..=100));
+    highs.push(rng.random_range(60..=100));
+
+    println!("Temperature Log:");
+    for i in 0..highs.len() {
+	println!("{}: {}", DAYS[i], highs[i]);
+
+	}
+
+    println!("Average temp: {:.2}", average_temp(&highs));
+
+    let hottest = hottest_day(&highs);
+    println!("Hottest day: {} ({})", DAYS[hottest], highs[hottest]);
+
+    println!("Days above 75: {}", count_above(&highs, 75));
 }
+
+fn average_temp(log: &Vec<i32>) -> f64 {
+    if log.is_empty() { 
+	return 0.0;
+    }
+
+    let sum: i32 = log.iter().sum();
+    sum as f64 / log.len() as f64
+}
+
+fn hottest_day(log: &Vec<i32>) -> usize {
+    let mut index = 0;
+
+    for i in 0..log.len() {
+	if log[i] > log[index] { 
+	    index = i;
+	}
+    }
+
+    index
+
+}
+
+fn count_above(log: &Vec<i32>, threshold: i32) -> usize {
+    let mut count = 0;
+
+    for temp in log { 
+	if *temp > threshold {
+	    count += 1;
+	}
+    }
+    count
+}
+
+
+
+
+
+
+
+
+
 
 
 
