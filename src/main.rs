@@ -46,6 +46,16 @@ fn hottest_day(log: &Vec<i32>) -> usize {
 
 }
 
+fn count_above(log: &Vec<i32>, threshold: i32) -> usize {
+    let mut count = 0;
+
+    for temp in log {
+        if *temp > threshold {
+            count += 1;
+        }
+    }
+    count
+}
 
 
 
