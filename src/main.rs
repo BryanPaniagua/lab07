@@ -32,6 +32,19 @@ fn main() {
     sum as f64 / log.len() as f64
 }
 
+fn hottest_day(log: &Vec<i32>) -> usize {
+    let mut index = 0;
+
+    for i in 0..log.len() {
+        if log[i] > log[index] {
+            index = i;
+        }
+    }
+
+
+ index
+
+}
 
 
 
