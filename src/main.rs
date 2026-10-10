@@ -34,9 +34,17 @@ fn main() {
     println!("Hottest day: {} ({})", DAYS[hottest], highs[hottest]);
 
     println!("Days above 75: {}", count_above(&highs, 75));
+
+
+    let summary = summarize(&log, 75);
+    println!("Average temp: {:.2}", summary.average);
+    println!("Hottest day: {}", summary.hottest_day);
+    println!("Days above 75: {}", summary.days_above);
 }
 
-  fn average_temp(log: &Vec<i32>) -> f64 {
+
+
+fn average_temp(log: &Vec<i32>) -> f64 {
     if log.is_empty() {
         return 0.0;
     }
