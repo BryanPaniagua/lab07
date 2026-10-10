@@ -16,25 +16,27 @@ struct Summary {
 
 
 fn main() {
-    let mut highs: Vec<i32> = vec![72, 68, 75, 81, 79];
+    let initial_highs: Vec<i32> = vec![72, 68, 75, 81, 79];
     let mut rng = rand::rng();
 
-    highs.push(rng.random_range(60..=100));
-    highs.push(rng.random_range(60..=100));
+    let mut log: Vec<Reading> = Vec::new();
+    for i in 0..DAYS.len() {
+	let temp = if i < initial_highs.len() { 
+	    initial_highs[i]
+	} else {
+	    rng.random_range(60..=100)
+	};
 
-    println!("");
-    for i in 0..highs.len() {
-        println!("{}: {}", DAYS[i], highs[i]);
+	log.push(Reading {
+	    day: DAYS[i].to_string(),
+	    high: temp,
+	});
+    }
 
-        }
-
-    println!("Average temp: {:.2}", average_temp(&highs));
-
-    let hottest = hottest_day(&highs);
-    println!("Hottest day: {} ({})", DAYS[hottest], highs[hottest]);
-
-    println!("Days above 75: {}", count_above(&highs, 75));
-
+    println!("Temperature Log:");
+    for entry in &log {
+	println!("{}: {}", entry.day, entry.high);
+    }
 
     let summary = summarize(&log, 75);
     println!("Average temp: {:.2}", summary.average);
@@ -44,20 +46,20 @@ fn main() {
 
 
 
-fn average_temp(log: &Vec<i32>) -> f64 {
+fn average_temp(log: &Vec<Reading>) -> f64 {
     if log.is_empty() {
         return 0.0;
     }
 
-    let sum: i32 = log.iter().sum();
+    let sum: i32 = log.iter().map(|r| r.high).sum();
     sum as f64 / log.len() as f64
 }
 
-fn hottest_day(log: &Vec<i32>) -> usize {
+fn hottest_day(log: &Vec<Reading>) -> usize {
     let mut index = 0;
 
     for i in 0..log.len() {
-        if log[i] > log[index] {
+        if log[i].high > log[index].high {
             index = i;
         }
     }
@@ -67,18 +69,28 @@ fn hottest_day(log: &Vec<i32>) -> usize {
 
 }
 
-fn count_above(log: &Vec<i32>, threshold: i32) -> usize {
+fn count_above(log: &Vec<Reading>, threshold: i32) -> usize {
     let mut count = 0;
 
-    for temp in log {
-        if *temp > threshold {
+    for entry in log {
+        if entry.high > threshold {
             count += 1;
         }
     }
     count
 }
 
-
+fn summarize(log: &Vec<Reading>, threshold: i32) -> Summary {
+    Summary {
+        average: average_temp(log),
+        hottest_day: if log.is_empty() {
+            String::new()
+        } else {
+            log[hottest_day(log)].day.clone()
+        },
+        days_above: count_above(log, threshold),
+    }
+}
 
 
 
