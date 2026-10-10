@@ -1,0 +1,14 @@
+﻿DAYS: Leave as is: Days of the week is already something we want
+
+
+highs : convert to a struct/collect because we want them to be together and combine the 
+numbers with the names
+
+
+DAYS[i] paired with highs[i]: convert to a struct or collect - want them to be together 
+
+
+Value returned by hottest_day: Leave as is since its just the one number no need for a struct
+
+
+The threshold 75: leave as is because again it is just a single number
